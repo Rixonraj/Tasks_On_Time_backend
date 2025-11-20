@@ -1,0 +1,19 @@
+service: tot-backend
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ${env:DYNAMODB_REGION, 'us-east-1'}
+  environment:
+    JWT_SECRET: ${env:JWT_SECRET}
+    USERS_TABLE: ${env:USERS_TABLE}
+    TASKS_TABLE: ${env:TASKS_TABLE}
+
+functions:
+  api:
+    handler: index.handler
+    events:
+      - httpApi:
+          path: /{proxy+}
+          method: ANY
+
